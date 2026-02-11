@@ -43,6 +43,34 @@ export class AnomalyDetector {
     }
     return false;
   }
+
+  static generateSolution(metric: string, severity: AlertSeverity, value?: number, type?: string): string {
+    if (metric === 'CPU') {
+      if (severity === 'HIGH') {
+        if (value && value > 90) return 'Restart service and scale server';
+        return 'Check running processes and optimize performance';
+      } else if (severity === 'MEDIUM') {
+        if (value && value > 75) return 'Check running processes';
+        return 'Monitor resource usage';
+      }
+      return 'Continue monitoring';
+    } else if (metric === 'FINANCIAL') {
+      if (severity === 'HIGH') return 'Pause trading and review market conditions';
+      if (severity === 'MEDIUM') return 'Enable risk control';
+      return 'Continue monitoring';
+    } else if (metric === 'SECURITY') {
+      if (severity === 'HIGH') {
+        if (type === 'DDOS') return 'Block IP and enable firewall';
+        if (type === 'UNAUTHORIZED_ACCESS') return 'Reset credentials';
+        return 'Isolate affected systems and initiate incident response';
+      } else if (severity === 'MEDIUM') {
+        if (type === 'UNAUTHORIZED_ACCESS') return 'Reset credentials and review access logs';
+        return 'Increase security monitoring and review logs';
+      }
+      return 'Continue monitoring';
+    }
+    return 'Investigate and resolve manually';
+  }
 }
 
 export class DataGenerator {

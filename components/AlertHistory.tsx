@@ -30,7 +30,7 @@ const AlertHistory: React.FC<AlertHistoryProps> = ({ alerts }) => {
           Incident Response Log
         </h3>
         <span className="bg-slate-700 px-2 py-0.5 rounded text-[10px] text-slate-300">
-          Last 20 Detected
+          Last 5 Detected
         </span>
       </div>
       
@@ -66,6 +66,17 @@ const AlertHistory: React.FC<AlertHistoryProps> = ({ alerts }) => {
                 <p className="text-[11px] font-semibold text-slate-100 mt-1 line-clamp-2">
                   {alert.message}
                 </p>
+                {alert.suggestedSolution && (alert.severity === 'MEDIUM' || alert.severity === 'HIGH') && (
+                  <div className="mt-2 p-2 bg-slate-800/50 rounded border border-slate-700/50">
+                    <div className="flex items-center gap-2 mb-1">
+                      <i className="fa-solid fa-wrench text-amber-500 text-[8px]"></i>
+                      <span className="text-[9px] font-bold text-amber-400 uppercase">Suggested Fix</span>
+                    </div>
+                    <p className="text-[10px] text-slate-300 leading-tight">
+                      {alert.suggestedSolution}
+                    </p>
+                  </div>
+                )}
                 <div className="flex justify-between items-center mt-2 pt-2 border-t border-white/5">
                   <span className="text-[9px] text-slate-500 uppercase font-black">
                     Value: <span className="text-slate-300 font-mono">

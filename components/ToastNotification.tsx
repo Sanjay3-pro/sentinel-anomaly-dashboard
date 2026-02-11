@@ -85,6 +85,17 @@ const ToastNotification: React.FC<ToastNotificationProps> = ({ alert, onClose })
           <p className="text-xs font-semibold text-white leading-relaxed">
             {alert.message}
           </p>
+          {alert.suggestedSolution && (alert.severity === 'MEDIUM' || alert.severity === 'HIGH') && (
+            <div className="mt-3 p-2 bg-slate-800/50 rounded border border-slate-700/50">
+              <div className="flex items-center gap-2 mb-1">
+                <i className="fa-solid fa-wrench text-amber-500 text-[10px]"></i>
+                <span className="text-[9px] font-bold text-amber-400 uppercase">Suggested Fix</span>
+              </div>
+              <p className="text-[10px] text-slate-300 leading-tight">
+                {alert.suggestedSolution}
+              </p>
+            </div>
+          )}
           <div className="mt-3 flex items-center justify-between">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">
               METRIC: {alert.metric}

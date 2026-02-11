@@ -41,6 +41,7 @@ export interface Alert {
   timestamp: number;
   severity: AlertSeverity;
   message: string;
+  suggestedSolution?: string;
   deliveryStatus?: 'SENT' | 'FAILED' | 'ERROR' | 'SIMULATED' | 'PENDING';
 }
 
@@ -50,4 +51,4 @@ export enum MetricType {
   SECURITY = 'SECURITY'
 }
 
-export type DashboardView = 'OVERVIEW' | 'INFRASTRUCTURE' | 'MARKETS' | 'SECURITY' | 'LOGS';
+export type DashboardView = 'OVERVIEW' | 'INFRASTRUCTURE' | 'MARKETS' | 'SECURITY' | 'LOGS' | 'SETTINGS';
