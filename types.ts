@@ -39,6 +39,7 @@ export interface Alert {
   metric: 'CPU' | 'FINANCIAL' | 'SECURITY';
   value: number;
   timestamp: number;
+  zScore?: number;
   severity: AlertSeverity;
   message: string;
   suggestedSolution?: string;

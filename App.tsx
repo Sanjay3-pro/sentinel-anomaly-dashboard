@@ -52,7 +52,11 @@ const App: React.FC = () => {
 
   const [securityEvents, setSecurityEvents] = useState<SecurityEvent[]>([]);
   const [systemLogs, setSystemLogs] = useState<SystemLog[]>([]);
-  const [alerts, setAlerts] = useState<Alert[]>([]);
+  const [alerts, setAlerts] = useState<Alert[]>(() => {
+    // Load alerts from localStorage on initial render
+    const stored = localStorage.getItem('sentinel_alerts');
+    return stored ? JSON.parse(stored) : [];
+  });
   const [activeToasts, setActiveToasts] = useState<Alert[]>([]);
   const [isPaused, setIsPaused] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
@@ -60,6 +64,11 @@ const App: React.FC = () => {
   const cpuRef = useRef(cpu);
   const finRef = useRef(fin);
   const audioCtx = useRef<AudioContext | null>(null);
+
+  // Save alerts to localStorage whenever they change
+  useEffect(() => {
+    localStorage.setItem('sentinel_alerts', JSON.stringify(alerts));
+  }, [alerts]);
 
   useEffect(() => {
     cpuRef.current = cpu;
@@ -153,7 +162,7 @@ const App: React.FC = () => {
         timestamp,
         severity: 'HIGH',
         message: `ALERT: Critical security breach detected (${newSecEvent.type}) from ${newSecEvent.sourceIp} at ${new Date(timestamp).toLocaleTimeString()}`,
-        solution: AnomalyDetector.generateSolution('SECURITY', 'HIGH'),
+        suggestedSolution: AnomalyDetector.generateSolution('SECURITY', 'HIGH'),
         deliveryStatus: 'PENDING'
       };
 
@@ -178,6 +187,7 @@ const App: React.FC = () => {
           id: `cpu-${timestamp}`,
           metric: 'CPU',
           value: newCpuVal,
+          zScore: cpuZ,
           timestamp,
           severity: sev,
           message: `ALERT: High CPU usage detected (${newCpuVal.toFixed(1)}%) on system at ${new Date(timestamp).toLocaleTimeString()}`,
@@ -203,6 +213,7 @@ const App: React.FC = () => {
           id: `fin-${timestamp}`,
           metric: 'FINANCIAL',
           value: newFinVal,
+          zScore: finZ,
           timestamp,
           severity: sev,
           message: `ALERT: High financial anomaly detected (${newFinVal.toFixed(2)}) on system at ${new Date(timestamp).toLocaleTimeString()}`,
